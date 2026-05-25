@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+
+    <style>
+
+        body
+        {
+            background-color: #1f2937;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+            padding: 40px;
+        }
+
+        h1
+        {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table
+        {
+            width: 60%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: #374151;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th
+        {
+            background-color: #111827;
+            padding: 15px;
+            font-size: 20px;
+        }
+
+        td
+        {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #4b5563;
+        }
+
+        tr:hover
+        {
+            background-color: #4b5563;
+        }
+
+        button
+        {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover
+        {
+            background-color: #1d4ed8;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Contacts Database</h1>
+
+    <table>
+
+        <tr>
+            <th>Slot #</th>
+            <th>Name</th>
+        </tr>
+
+        <tr>
+            <td>0</td>
+            <td>Arnold</td>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Sly</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Dwayne</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Vin</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>JCVD</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Steven</td>
+        </tr>
+
+    </table>
+
+    <button onclick="startSearch()">Search Contacts</button>
+
+    <script type="text/javascript">
+
+        const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+
+        let continueSearch = "yes";
+
+        while (continueSearch === "yes")
+        {
+            break;
+        }
+
+        function startSearch()
+        {
+
+            continueSearch = "yes";
+
+            while (continueSearch === "yes")
+            {
+
+                let slotNumber = prompt(
+                    "Welcome to the Contacts Database!\n\n" +
+                    "Please enter a slot number from 0 - 5:"
+                );
+
+                if (slotNumber >= 0 && slotNumber < contacts.length)
+                {
+
+                    alert(
+                        "You selected " + contacts[slotNumber] + "."
+                    );
+
+                }
+
+                else
+                {
+
+                    alert(
+                        "Sorry, that contact slot was not found.\nPlease try again."
+                    );
+
+                }
+
+                continueSearch = prompt(
+                    "Would you like to search for another name?\n\n" +
+                    "Type yes or no."
+                );
+
+                continueSearch = continueSearch.toLowerCase();
+
+            }
+
+            alert("Thanks for using the Contacts Database!");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
